@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jumandi Trail Running 2027 · 8K · Valle Sagrado de Cotundo</title>
+<meta name="description" content="Jumandi Trail Running, 2.ª edición. 8 km de lodo, lastre y asfalto por el Valle Sagrado de Cotundo, Napo. Domingo 7 de febrero de 2027, salida 08:00. Organiza Grupo Huayra Bike & Trail.">
+<meta name="theme-color" content="#0A1D24">
+
+<!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Jumandi Trail Running 2027 · 8K">
+<meta property="og:description" content="2.ª edición · Domingo 7 de febrero de 2027 · Valle Sagrado de Cotundo, Napo.">
+<meta property="og:url" content="https://grupohuayra.com/jumandi/">
+<meta property="og:image" content="https://grupohuayra.com/jumandi/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+<!-- Fuentes de Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Bebas+Neue&family=Caveat+Brush&display=swap">
+
+<!-- Mapa de la ruta (Leaflet) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+<!-- Estilos compartidos de Huayra + texturas generadas con Python -->
+<link rel="stylesheet" href="../assets/css/huayra.css">
+<link rel="stylesheet" href="../assets/css/texturas.css">
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- Ficha del evento para Google (fecha, lugar, organizador) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsEvent",
+  "name": "Jumandi Trail Running 2027",
+  "description": "2.ª edición de Jumandi Trail Running. Ruta de 8 km por el Valle Sagrado de Cotundo, Napo, Ecuador.",
+  "sport": "Trail running",
+  "startDate": "2027-02-07T08:00:00-05:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "image": "https://grupohuayra.com/jumandi/img/compartir.jpg",
+  "location": {
+    "@type": "Place",
+    "name": "Cotundo",
+    "address": {"@type": "PostalAddress", "addressLocality": "Cotundo", "addressRegion": "Napo", "addressCountry": "EC"},
+    "geo": {"@type": "GeoCoordinates", "latitude": -0.843761, "longitude": -77.795657}
+  },
+  "organizer": {"@type": "SportsOrganization", "name": "Grupo Huayra Bike & Trail", "url": "https://grupohuayra.com"},
+  "offers": [
+    {"@type": "Offer", "name": "Kit completo", "price": "25", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Kit sin camiseta", "price": "20", "priceCurrency": "USD"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- Íconos (se reutilizan con <use href="#nombre">) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3.5c3.5 4 6 7.4 6 10.5a6 6 0 0 1-12 0c0-3.1 2.5-6.5 6-10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camiseta" viewBox="0 0 24 24"><path d="M8.5 3.5 4 6.5l2 4 2.5-1.2v11.2h7V9.3l2.5 1.2 2-4-4.5-3c-.6 1.6-1.9 2.6-3.5 2.6s-2.9-1-3.5-2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dorsal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 12h8M9.5 15.5h5"/><circle cx="7" cy="8" r=".6"/><circle cx="17" cy="8" r=".6"/></g></symbol>
+    <symbol id="i-medalla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l2.6 6.2M16 3l-2.6 6.2"/><circle cx="12" cy="15" r="5.5"/><circle cx="12" cy="15" r="2.2"/></g></symbol>
+    <symbol id="i-fruta" viewBox="0 0 24 24"><path d="M12 8c-1.5-1.2-3-1.6-4.5-1.4C5 7 4 9.5 4 12c0 4 2.8 8.5 5.3 8.5 1.2 0 1.7-.6 2.7-.6s1.5.6 2.7.6C17.2 20.5 20 16 20 12c0-2.5-1-5-3.5-5.4-1.5-.2-3 .2-4.5 1.4zm0 0c0-2 .8-3.6 2.6-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-camara" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 8.5h3.5L9.2 6h5.6l1.7 2.5H20V19H4z"/><circle cx="12" cy="13.2" r="3.4"/></g></symbol>
+    <symbol id="i-regalo" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20M12 7.5C10.5 4 7 4 7.2 6c.2 1.5 2.8 1.5 4.8 1.5zm0 0c1.5-3.5 5-3.5 4.8-1.5-.2 1.5-2.8 1.5-4.8 1.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 7h17v3.2a1.9 1.9 0 0 0 0 3.6V17h-17v-3.2a1.9 1.9 0 0 0 0-3.6zM14.5 7.5v1.5M14.5 11.2v1.6M14.5 15v1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-media" viewBox="0 0 24 24"><path d="M9 3.5h6V12l3.3 3.7a3.1 3.1 0 0 1-2.3 5.3h-3.4A4.6 4.6 0 0 1 8 16.4V3.5h1zM8 7h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolso" viewBox="0 0 24 24"><path d="M5 9h14l-1 11.5H6zM9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-snack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="7" rx="2" transform="rotate(-25 12 12)"/><path d="M8.6 13.6l.8-1.7M12 12.1l.8-1.7M15.4 10.5l.8-1.7"/></g></symbol>
+    <symbol id="i-fisio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 12h2.4l1.2-2.2 1.7 4.2 1.2-2h2.5"/></g></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 3h5"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4zM12 10v4.5M12 17.2v.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3h5v2.5l1.5 2V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V7.5l1.5-2zM8 12h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-montana" viewBox="0 0 24 24"><path d="M3 19l6.5-11 4 6.5 2.5-3.5 5 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ojo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-cita" viewBox="0 0 24 24"><path d="M9.5 6C6 7.5 4 10.2 4 14v4h6v-6H7c0-2.3 1.2-4 3.3-5zm10 0C16 7.5 14 10.2 14 14v4h6v-6h-3c0-2.3 1.2-4 3.3-5z" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z" fill="currentColor"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3.1c-1.4.1-2.6-.3-3.9-1.1v5.6c0 7.1-7.8 9.4-10.9 4.3-2-3.3-.8-9 5.7-9.3v3.3c-.5.1-1 .2-1.4.4-1.4.5-2.2 1.4-2 3 .4 3.1 6.2 4 5.7-2V3h2.9z" fill="currentColor"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 20.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.3c.3-.4.7-.4 1-.1l.9 1.5c.2.3.1.7-.1.9l-.5.5c.5 1.2 1.6 2.3 2.8 2.8l.5-.5c.2-.2.6-.3.9-.1l1.5.9c.3.2.4.7.1 1-.8 1-2 1.2-3.2.6a9 9 0 0 1-4.4-4.6c-.6-1.2-.4-2.4.5-3.2z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<a class="btn btn--primario btn--sm" href="#contenido" style="position:absolute;left:-9999px;top:8px;z-index:500" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Saltar al contenido</a>
+
+<!-- ============================ ENCABEZADO ============================ -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="marca" href="#inicio" aria-label="Jumandi Trail Running, inicio">
+      <img src="img/rostro-jumandi-claro.png" alt="" width="347" height="400">
+      <div><b>Jumandi</b><span>Trail Running · 2027</span></div>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+      <a href="#carrera">La carrera</a>
+      <a href="#ruta">Ruta</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#kit">Kit</a>
+      <a href="#programa">Programa</a>
+      <a href="#llegar">Cómo llegar</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="btn btn--primario btn--sm" href="#inscripcion" data-inscripcion><span class="btn__texto">Inscripciones pronto</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ============================ PORTADA ============================ -->
+<!-- VIDEO: cuando lo tengan, guárdenlo como video/portada.mp4 (16:9, 1920×1080, 10–20 s, sin audio, menos de 8 MB).
+     Mientras no exista, se ve la imagen img/portada.jpg -->
+<section class="hero" id="inicio">
+  <video class="hero__media" autoplay muted loop playsinline preload="metadata" poster="img/portada.jpg" aria-hidden="true">
+    <source src="video/portada.mp4" type="video/mp4">
+  </video>
+  <div class="hero__inner">
+    <div>
+      <span class="eyebrow">2.ª edición · Domingo 7 de febrero de 2027</span>
+      <h1 class="hero__titulo">
+        <span class="t1 tex">Jumandi</span>
+        <span class="t2 tex">Trail Running</span>
+      </h1>
+      <p class="hero__lugar">Valle Sagrado de Cotundo · Napo · Ecuador</p>
+      <p class="hero__sub">8 kilómetros de selva, río y sendero en la tierra del guerrero que no se rindió.</p>
+      <div class="botones">
+        <a class="btn btn--primario" href="#inscripcion" data-inscripcion><span class="btn__texto">Inscripciones pronto</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        <a class="btn btn--fantasma" href="#ruta">Ver la ruta</a>
+      </div>
+    </div>
+    <div class="hero__lado">
+      <div>
+        <p class="label">Faltan</p>
+        <div class="cuenta" data-cuenta aria-live="off">
+          <div><b data-d>—</b><span>días</span></div>
+          <div><b data-h>—</b><span>horas</span></div>
+          <div><b data-m>—</b><span>min</span></div>
+          <div><b data-s>—</b><span>seg</span></div>
+        </div>
+      </div>
+      <div class="organiza">
+        <img src="../assets/img/huayra-logo.png" alt="Escudo del Grupo Huayra Bike y Trail" width="54" height="65">
+        <p>Organiza<b>Grupo Huayra</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Franja naranja con texto que se desliza -->
+<div class="franja" aria-hidden="true">
+  <div class="franja__pista">
+    <div class="franja__mitad"><span>Ruta Jumandi 8K</span><span>2.ª edición</span><span>Cotundo · Napo</span><span>07 · 02 · 2027</span><span>Lodo · lastre · asfalto</span><span>Petroglifos</span><span>Salida 08:00</span></div>
+    <div class="franja__mitad"><span>Ruta Jumandi 8K</span><span>2.ª edición</span><span>Cotundo · Napo</span><span>07 · 02 · 2027</span><span>Lodo · lastre · asfalto</span><span>Petroglifos</span><span>Salida 08:00</span></div>
+  </div>
+</div>
+
+<!-- ============================ LA CARRERA ============================ -->
+<section class="seccion seccion--topo" id="carrera">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">La carrera</span>
+        <h2 class="tex">Corre la tierra de Jumandi</h2>
+        <div class="texto lead">
+          <p>Jumandi Trail Running es una carrera de 8 km por los senderos del Valle Sagrado de Cotundo, en Napo, justo donde los Andes empiezan a bajar hacia la Amazonía. El recorrido mezcla lodo, lastre y asfalto, y en el camino cruza petroglifos que guardan la memoria de los pueblos que habitaron este valle.</p>
+          <p>Es una distancia para todos, para quien da sus primeros pasos en el trail y para quien quiere correrla a fondo. La salida y la meta están en Cotundo, que ese día se convierte en punto de encuentro entre deporte, comunidad y tradición.</p>
+        </div>
+      </div>
+      <div class="logo-card reveal">
+        <img src="img/logo-jumandi-claro.png" alt="Logo de Jumandi Trail Running, Valle Sagrado de Cotundo-Archidona, 2027" width="800" height="1122" loading="lazy">
+      </div>
+    </div>
+
+    <div class="cifras reveal">
+      <div class="cifra"><b class="tex">2.ª</b><span class="label">Edición</span></div>
+      <div class="cifra"><b class="tex"><span data-ruta="distancia_km" data-dec="1">7,6</span> km</b><span class="label">Distancia real</span></div>
+      <div class="cifra"><b class="tex">+<span data-ruta="desnivel_pos">175</span> m</b><span class="label">Desnivel positivo</span></div>
+      <div class="cifra"><b class="tex">1 h 15</b><span class="label">Tiempo estimado</span></div>
+      <div class="cifra"><b class="tex">300+</b><span class="label">Corredores esperados</span></div>
+    </div>
+
+    <div class="porque reveal">
+      <!-- Espiral inspirada en los petroglifos de la camiseta -->
+      <svg viewBox="2 -4 130 116" aria-hidden="true"><path d="M58.0 60.0 L57.1 59.3 L56.4 58.1 L56.2 56.6 L56.6 54.9 L57.6 53.3 L59.2 51.8 L61.4 50.9 L63.9 50.5 L66.7 50.9 L69.5 52.2 L72.1 54.3 L74.1 57.2 L75.4 60.8 L75.7 64.8 L75.0 69.0 L73.0 73.1 L70.0 76.8 L65.9 79.7 L61.0 81.6 L55.5 82.2 L49.8 81.3 L44.2 79.0 L39.3 75.2 L35.2 70.1 L32.5 63.9 L31.3 57.0 L31.9 49.8 L34.4 42.7 L38.7 36.2 L44.7 30.8 L52.0 27.0 L60.2 25.0 L69.0 25.1 L77.7 27.4 L85.8 32.0 L92.7 38.5 L97.9 46.8 L101.0 56.3 L101.7 66.6 L99.8 76.9 L95.3 86.7 L88.4 95.3 L79.4 102.1 L68.8 106.6 L57.1 108.3 L45.2 107.2 L33.6 103.0 L23.2 96.0 L14.6 86.5 L8.6 75.0 L5.4 62.1 L5.5 48.5 L9.0 35.2 L15.8 22.9 L25.6 12.4 L37.8 4.5 L51.8 -0.3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h3 class="tex">¿Por qué Jumandi?</h3>
+        <p>Jumandi, también escrito Jumandy, fue el líder quijos que en 1578 encabezó el levantamiento de los pueblos de esta región contra el dominio español. Su nombre sigue vivo en Cotundo, donde están las cavernas que lo llevan. Correr esta carrera es recorrer su territorio con el mismo espíritu, resistencia, respeto por la tierra y orgullo por lo nuestro.</p>
+      </div>
+    </div>
+
+    <!-- Galería: reemplacen img/galeria-01.jpg ... galeria-08.jpg con fotos reales (mismo nombre y proporción) -->
+    <div class="carrusel" data-carrusel>
+      <div class="carrusel__barra">
+        <span class="eyebrow">Galería · 1.ª edición</span>
+        <div class="carrusel__flechas">
+          <button type="button" data-ant aria-label="Fotos anteriores"><svg aria-hidden="true"><use href="#i-izq"/></svg></button>
+          <button type="button" data-sig aria-label="Fotos siguientes"><svg aria-hidden="true"><use href="#i-der"/></svg></button>
+        </div>
+      </div>
+      <div class="carrusel__pista" tabindex="0" aria-label="Galería de fotos, desliza para ver más">
+        <figure class="carrusel__item" data-lb><img src="img/galeria-01.jpg" alt="Salida de la carrera en Cotundo" width="1080" height="1350" loading="lazy"><figcaption>Salida en Cotundo</figcaption></figure>
+        <figure class="carrusel__item" data-lb><img src="img/galeria-02.jpg" alt="Corredores en un sendero con lodo" width="1620" height="1080" loading="lazy"><figcaption>Sendero con lodo</figcaption></figure>
+        <figure class="carrusel__item" data-lb><img src="img/galeria-03.jpg" alt="Corredor en un tramo de lastre" width="1080" height="1350" loading="lazy"><figcaption>Tramo de lastre</figcaption></figure>
+        <figure class="carrusel__item" data-lb><img src="img/galeria-04.jpg" alt="Petroglifos junto a la ruta" width="1620" height="1080" loading="lazy"><figcaption>Petroglifos</figcaption></figure>
+        <figure class="carrusel__item" data-lb><img src="img/galeria-05.jpg" alt="Punto de hidratación" width="1080" height="1350" loading="lazy"><figcaption>Hidratación</figcaption></figure>
+        <figure class="carrusel__item" data-lb><img src="img/galeria-06.jpg" alt="Corredora llegando a la meta" width="1080" height="1350" loading="lazy"><figcaption>Llegada a meta</figcaption></figure>
+        <figure class="carrusel__item" data-lb><img src="img/galeria-07.jpg" alt="Grupo de corredores en la meta" width="1620" height="1080" loading="lazy"><figcaption>Comunidad en la meta</figcaption></figure>
+        <figure class="carrusel__item" data-lb><img src="img/galeria-08.jpg" alt="Detalle de zapatillas, dorsal y medalla" width="1080" height="1350" loading="lazy"><figcaption>Detalles</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RUTA ============================ -->
+<section id="ruta">
+  <div class="ruta-banner">
+    <img src="img/ruta-banner.jpg" alt="" loading="lazy">
+    <div class="wrap ruta-banner__inner">
+      <div class="reveal">
+        <div class="km-gigante tex" aria-hidden="true">8K</div>
+        <h2 class="tex">Ruta Jumandi</h2>
+      </div>
+      <div class="chip-dist reveal">
+        <span><svg aria-hidden="true"><use href="#i-montana"/></svg>Domingo 7 · febrero 2027</span>
+        <b class="tex">8K</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="seccion" style="padding-top:clamp(40px,6vw,72px)">
+    <div class="wrap ficha">
+
+      <!-- Tarjeta de la distancia (estilo Papallacta) -->
+      <article class="tarjeta reveal">
+        <div class="tarjeta__foto" data-lb><img src="img/tarjeta-8k.jpg" alt="Tarjeta de la Ruta Jumandi 8K, 7 de febrero, organiza Grupo Huayra" width="890" height="1280" loading="lazy"></div>
+        <div class="tarjeta__cuerpo">
+          <div>
+            <div class="tarjeta__km tex">8 KM</div>
+            <div class="tarjeta__nombre">Ruta Jumandi</div>
+          </div>
+          <span class="nivel">Dificultad media</span>
+          <p>Ruta Jumandi, <span data-ruta="distancia_km" data-dec="1">7,6</span> km reales con salida y llegada en Cotundo. Lodo, lastre y asfalto, con paso por petroglifos. Ideal para iniciarse en el trail y exigente para quien quiera correrla a fondo.</p>
+          <dl class="datos">
+            <div><dt>Salida</dt><dd>Domingo 7 · 08:00</dd></div>
+            <div><dt>Salida y meta</dt><dd>Cotundo, Napo</dd></div>
+            <div><dt>Tiempo estimado</dt><dd>1 h 15 min (promedio)</dd></div>
+            <div><dt>Terreno</dt><dd>Lodo, lastre y asfalto</dd></div>
+            <div><dt>Edad mínima</dt><dd>10 años</dd></div>
+            <div><dt>Desnivel</dt><dd>+<span data-ruta="desnivel_pos">175</span> m / −<span data-ruta="desnivel_neg">161</span> m</dd></div>
+            <div><dt>Altitud</dt><dd><span data-ruta="alt_min">672</span> a <span data-ruta="alt_max">775</span> msnm</dd></div>
+          </dl>
+          <div>
+            <p class="label" style="margin-bottom:10px">Descarga la ruta</p>
+            <div class="descargas">
+              <a class="descarga" href="rutas/ruta-jumandi-8k.gpx" download><svg aria-hidden="true"><use href="#i-descarga"/></svg>GPX · Garmin</a>
+              <a class="descarga" href="rutas/ruta-jumandi-8k.kml" download><svg aria-hidden="true"><use href="#i-mapa"/></svg>KML · Google</a>
+            </div>
+          </div>
+          <div>
+            <p class="label" style="margin-bottom:10px">Valor de la inscripción</p>
+            <div class="precios">
+              <div class="precio precio--destacado"><b>$25</b><span>Kit completo</span></div>
+              <div class="precio"><b>$20</b><span>Sin camiseta</span></div>
+            </div>
+          </div>
+          <a class="btn btn--primario" href="#inscripcion" data-inscripcion><span class="btn__texto">Inscripciones pronto</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        </div>
+      </article>
+
+      <div>
+        <!-- Altimetría con datos reales del GPX (la dibuja assets/js/huayra.js) -->
+        <div class="panel reveal">
+          <div class="panel__cab">
+            <h3 class="tex">Altimetría</h3>
+            <span class="label">Pasa el mouse o el dedo sobre el perfil</span>
+          </div>
+          <div class="altimetria" id="altimetria">
+            <noscript><p class="mapa__aviso">Activa JavaScript para ver la altimetría.</p></noscript>
+          </div>
+          <div class="metricas">
+            <div><b><span data-ruta="distancia_km" data-dec="2">7,58</span><small>km</small></b><span class="label">Distancia</span></div>
+            <div><b>+<span data-ruta="desnivel_pos">175</span><small>m</small></b><span class="label">Desnivel +</span></div>
+            <div><b>−<span data-ruta="desnivel_neg">161</span><small>m</small></b><span class="label">Desnivel −</span></div>
+            <div><b><span data-ruta="alt_max">775</span><small>msnm</small></b><span class="label">Altitud máx.</span></div>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel__cab">
+            <h3 class="tex">Mapa del recorrido</h3>
+            <span class="label">Salida · hidratación · meta</span>
+          </div>
+          <div class="mapa" id="mapa" role="region" aria-label="Mapa interactivo de la ruta"></div>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel__cab">
+            <h3 class="tex">Puntos de hidratación</h3>
+          </div>
+          <ul class="puntos" id="lista-puntos">
+            <li><span class="km">km 3</span><span><b>Hidratación</b><small>Ubicación aproximada, por confirmar</small></span></li>
+            <li><span class="km">km 5</span><span><b>Hidratación</b><small>Ubicación aproximada, por confirmar</small></span></li>
+          </ul>
+          <p class="nota">Los puntos exactos se confirman en la charla técnica. Si prefieres hidratarte a tu ritmo, lleva tu flask o botella.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CATEGORÍAS ============================ -->
+<section class="seccion seccion--alt" id="categorias">
+  <div class="wrap">
+    <div class="cabecera reveal">
+      <div>
+        <span class="eyebrow">Categorías</span>
+        <h2 class="tex">Encuentra tu categoría</h2>
+      </div>
+      <p class="lead">Una sola ruta de 8 km, siete categorías en varones y seis en damas. Los primeros lugares de cada categoría reciben trofeo y todos los que crucen la meta se llevan su medalla finisher.</p>
+    </div>
+    <div class="ramas">
+      <div class="rama reveal">
+        <div class="rama__cab"><h3 class="tex">Varones</h3><span class="label">7 categorías</span></div>
+        <ul class="cats">
+          <li><b>Pre Juvenil</b><span>hasta 15 años</span></li>
+          <li><b>Juvenil</b><span>16 a 19 años</span></li>
+          <li><b>Senior</b><span>20 a 29 años</span></li>
+          <li><b>Máster A</b><span>30 a 39 años</span></li>
+          <li><b>Máster B</b><span>40 a 49 años</span></li>
+          <li><b>Máster C</b><span>50 a 59 años</span></li>
+          <li><b>Máster D</b><span>60 años o más</span></li>
+        </ul>
+      </div>
+      <div class="rama rama--damas reveal">
+        <div class="rama__cab"><h3 class="tex">Damas</h3><span class="label">6 categorías</span></div>
+        <ul class="cats">
+          <li><b>Pre Juvenil</b><span>hasta 15 años</span></li>
+          <li><b>Juvenil</b><span>16 a 19 años</span></li>
+          <li><b>Senior</b><span>20 a 29 años</span></li>
+          <li><b>Máster A</b><span>30 a 39 años</span></li>
+          <li><b>Máster B</b><span>40 a 49 años</span></li>
+          <li><b>Máster C</b><span>50 años o más</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="nota-cats reveal">Cada categoría se abre con un mínimo de 10 participantes.</p>
+
+    <!-- Edades de la categoría infantil: por confirmar -->
+    <div class="infantil reveal">
+      <div>
+        <h3 class="tex">Categoría infantil</h3>
+        <p>Para los más pequeños, con inscripción gratuita escribiendo a Marcelo al 099&nbsp;178&nbsp;6183. Las edades se confirman pronto. Desde los 10 años ya se puede correr la ruta de 8 km en la categoría Pre&nbsp;Juvenil.</p>
+      </div>
+      <a class="btn btn--fantasma" href="https://wa.me/593991786183?text=Hola%2C%20quiero%20inscribir%20a%20un%20ni%C3%B1o%20o%20ni%C3%B1a%20en%20la%20categor%C3%ADa%20infantil%20de%20Jumandi%20Trail%20Running%202027" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Inscribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ KIT ============================ -->
+<section class="seccion seccion--arena" id="kit">
+  <div class="wrap kit">
+    <div class="reveal">
+      <span class="eyebrow">Tu inscripción incluye</span>
+      <h2 class="tex" style="margin-top:14px">Un buen kit para cada corredor</h2>
+      <div class="kit-precios">
+        <div><b>$25</b><span>Kit completo</span></div>
+        <div><b>$20</b><span>Sin camiseta</span></div>
+      </div>
+      <ul class="incluye">
+        <li><svg aria-hidden="true"><use href="#i-camiseta"/></svg><span>Camiseta de alta calidad<small>Solo en el kit completo</small></span></li>
+        <li><svg aria-hidden="true"><use href="#i-media"/></svg><span>Medias de compresión</span></li>
+        <li><svg aria-hidden="true"><use href="#i-bolso"/></svg><span>Bolso</span></li>
+        <li><svg aria-hidden="true"><use href="#i-snack"/></svg><span>Snack saludable</span></li>
+        <li><svg aria-hidden="true"><use href="#i-dorsal"/></svg><span>Dorsal con chip</span></li>
+        <li><svg aria-hidden="true"><use href="#i-medalla"/></svg><span>Medalla finisher 3D</span></li>
+        <li><svg aria-hidden="true"><use href="#i-gota"/></svg><span>Hidratación en ruta</span></li>
+        <li><svg aria-hidden="true"><use href="#i-camara"/></svg><span>Fotografía</span></li>
+        <li><svg aria-hidden="true"><use href="#i-fisio"/></svg><span>Fisioterapia</span></li>
+        <li><svg aria-hidden="true"><use href="#i-fruta"/></svg><span>Fruta</span></li>
+      </ul>
+      <!-- Imágenes optimizadas con tools/optimizar_imagenes.py a partir de originales/ -->
+      <div class="kit-miniaturas">
+        <figure data-lb><img src="img/camiseta-frente.jpg" alt="Camiseta oficial Jumandi Trail Running 2027, vista de frente" width="900" height="900" loading="lazy"><figcaption>Frente</figcaption></figure>
+        <figure data-lb><img src="img/camiseta-atras.jpg" alt="Camiseta oficial Jumandi Trail Running 2027, vista de espalda con petroglifos" width="900" height="900" loading="lazy"><figcaption>Espalda</figcaption></figure>
+        <figure data-lb><img src="img/medalla.jpg" alt="Medalla finisher 3D de Jumandi Trail Running 2027" width="1080" height="1080" loading="lazy"><figcaption>Medalla 3D</figcaption></figure>
+      </div>
+    </div>
+    <div class="reveal">
+      <figure class="kit-principal" data-lb>
+        <img src="img/kit-completo.jpg" alt="Kit completo de Jumandi Trail Running 2027: camiseta, bolso, medalla y medias" width="961" height="1400" loading="lazy">
+        <figcaption>Kit completo · camiseta, bolso, medias y medalla</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MATERIAL ============================ -->
+<section class="seccion seccion--alt" id="material">
+  <div class="wrap">
+    <div class="cabecera reveal">
+      <div>
+        <span class="eyebrow">El día de la carrera</span>
+        <h2 class="tex">Lo que necesitas llevar</h2>
+      </div>
+      <p class="lead">La ruta no es técnica ni tiene gran desnivel, así que el material es mínimo.</p>
+    </div>
+    <div class="grid g-3">
+      <div class="topo-card reveal">
+        <h3><svg aria-hidden="true"><use href="#i-dorsal"/></svg>Obligatorio</h3>
+        <ul>
+          <li><b>Dorsal</b> visible en el pecho, sin doblar ni cubrir</li>
+          <li><b>Chip de cronometraje</b> bien colocado</li>
+        </ul>
+      </div>
+      <div class="topo-card topo-card--opcional reveal">
+        <h3><svg aria-hidden="true"><use href="#i-flask"/></svg>Opcional</h3>
+        <ul>
+          <li><b>Flask o botella</b> para hidratarte a tu ritmo</li>
+          <li><b>Zapatillas con buen agarre</b> para los tramos de lodo</li>
+        </ul>
+      </div>
+      <div class="topo-card topo-card--info reveal">
+        <h3><svg aria-hidden="true"><use href="#i-alerta"/></svg>Importante</h3>
+        <ul>
+          <li><b>Fecha</b> domingo 7 de febrero de 2027</li>
+          <li><b>Salida</b> 08:00 en Cotundo</li>
+          <li><b>Tiempo estimado</b> 1 h 15 min en promedio</li>
+          <li><b>Retiro de kits</b> sábado 6 en el Malecón de Tena, y los pendientes el domingo 7 en Cotundo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROGRAMA ============================ -->
+<section class="seccion seccion--topo" id="programa">
+  <div class="wrap">
+    <div class="cabecera reveal">
+      <div>
+        <span class="eyebrow">Programa</span>
+        <h2 class="tex">Fin de semana Jumandi</h2>
+      </div>
+    </div>
+    <div class="programa reveal">
+      <div class="dia">
+        <div class="dia__cab"><span class="label">Sábado 6 de febrero</span><b>Entrega de kits</b></div>
+        <ul>
+          <li><time>17:00 – 22:00</time><span>Entrega de kits<small>Malecón de Tena</small></span></li>
+        </ul>
+      </div>
+      <div class="dia">
+        <div class="dia__cab"><span class="label">Domingo 7 de febrero</span><b>Día de carrera</b></div>
+        <ul>
+          <li><time>06:00</time><span>Entrega de kits pendientes<small>Cotundo · hasta antes de la carrera</small></span></li>
+          <li><time>07:45</time><span>Charla técnica y llamado a la línea de salida</span></li>
+          <li><time>08:00</time><span>Salida de la Ruta Jumandi 8K</span></li>
+          <li><time>09:15</time><span>Llegada promedio de corredores</span></li>
+          <li><time>11:00</time><span>Premiación, sorteos y cierre<small>Trofeos por categoría y productos de los auspiciantes</small></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="deslinde reveal" id="deslinde">
+      <div>
+        <h3>Deslinde de responsabilidades</h3>
+        <p>Al inscribirte declaras conocer la ruta y sus condiciones y aceptas el deslinde de responsabilidades. Los menores de edad necesitan la firma de su madre, padre o representante legal.</p>
+      </div>
+      <div class="botones">
+        <a class="btn btn--fantasma btn--sm" href="deslinde.html"><svg aria-hidden="true"><use href="#i-ojo"/></svg>Leer</a>
+        <a class="btn btn--primario btn--sm" href="docs/deslinde-jumandi-2027.pdf" download><svg aria-hidden="true"><use href="#i-descarga"/></svg>Descargar PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CÓMO LLEGAR ============================ -->
+<section class="seccion seccion--alt" id="llegar">
+  <div class="wrap">
+    <div class="cabecera reveal">
+      <div>
+        <span class="eyebrow">Destino</span>
+        <h2 class="tex">Cómo llegar a Cotundo</h2>
+      </div>
+      <p class="lead">Cotundo es una parroquia del cantón Archidona, en Napo, sobre la vía que une Quito con Tena. La salida y la meta están en Cotundo, y la entrega de kits del sábado es en el Malecón de Tena.</p>
+    </div>
+    <div class="llegar">
+      <div class="rutas-acceso reveal">
+        <a class="acceso" href="https://maps.app.goo.gl/NekM37aB1PDpGbyf7" target="_blank" rel="noopener">
+          <div><b>Desde Quito</b><span>Abrir la ruta en Google Maps</span></div>
+          <svg aria-hidden="true"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="acceso" href="https://maps.app.goo.gl/MPdFxiQgMHF4eZzK7" target="_blank" rel="noopener">
+          <div><b>Desde Tena</b><span>Abrir la ruta en Google Maps</span></div>
+          <svg aria-hidden="true"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="acceso" href="https://www.google.com/maps/search/?api=1&amp;query=Malec%C3%B3n%20de%20Tena%2C%20Napo" target="_blank" rel="noopener">
+          <div><b>Entrega de kits</b><span>Malecón de Tena · sábado 6, de 17:00 a 22:00</span></div>
+          <svg aria-hidden="true"><use href="#i-pin"/></svg>
+        </a>
+        <div class="acceso" style="pointer-events:none">
+          <div><b>Salida y meta</b><span>Cotundo, Napo · domingo 7 de febrero, 08:00</span></div>
+          <svg aria-hidden="true"><use href="#i-pin"/></svg>
+        </div>
+      </div>
+      <div class="mapa-google reveal">
+        <iframe src="https://maps.google.com/maps?q=-0.843761,-77.795657&amp;z=15&amp;output=embed" title="Mapa del punto de salida en Cotundo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <!-- Reemplacen img/destino-01.jpg ... destino-03.jpg (horizontales 3:2) -->
+    <div class="grid g-3 destinos">
+      <figure class="destino reveal" data-lb><img src="img/destino-01.jpg" alt="Cavernas de Jumandi" width="1600" height="1067" loading="lazy"><figcaption><b>Cavernas de Jumandi</b><span>Las cuevas que llevan el nombre del líder quijos.</span></figcaption></figure>
+      <figure class="destino reveal" data-lb><img src="img/destino-02.jpg" alt="Petroglifos del valle de Cotundo" width="1600" height="1067" loading="lazy"><figcaption><b>Petroglifos</b><span>Grabados en piedra que cruzas durante la carrera.</span></figcaption></figure>
+      <figure class="destino reveal" data-lb><img src="img/destino-03.jpg" alt="Vista del valle de Cotundo" width="1600" height="1067" loading="lazy"><figcaption><b>El valle</b><span>El paisaje que recorre la Ruta Jumandi.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ORGANIZA ============================ -->
+<section class="seccion seccion--topo" id="nosotros">
+  <div class="wrap">
+    <div class="nosotros">
+      <div class="reveal">
+        <img class="nosotros__logo" src="../assets/img/huayra-logo.png" alt="Escudo del Grupo Huayra Bike y Trail, Napo, Ecuador" width="584" height="700" loading="lazy">
+        <span class="eyebrow">Quiénes somos</span>
+        <h2 class="tex">Grupo Huayra Bike &amp; Trail</h2>
+        <div class="texto">
+          <p>Somos el Grupo Huayra Bike &amp; Trail, corredores de montaña y ciclistas de Tena, Napo. Huayra significa viento en kichwa, y así nos gusta salir a recorrer los caminos de nuestra provincia, sin importar el barro, la lluvia o el desnivel.</p>
+          <p>Desde 2024 entrenamos juntos, competimos en carreras de todo el país y organizamos al menos tres carreras al año, porque creemos que el deporte al aire libre cuida la salud, la comunidad y la naturaleza. Jumandi Trail Running es nuestra manera de devolverle algo a esta tierra e invitar a corredores de todo el Ecuador a conocer los senderos que entrenamos cada semana.</p>
+        </div>
+        <div class="redes">
+          <a class="red" href="https://www.instagram.com/grupo_huayra_napo/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+          <a class="red" href="https://www.facebook.com/share/1MtN9MZPe5/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a>
+          <a class="red" href="https://www.tiktok.com/@grupo.huayra" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a>
+        </div>
+      </div>
+      <figure class="nosotros__foto reveal" style="margin:0" data-lb>
+        <img src="img/grupo-huayra.jpg" alt="Integrantes del Grupo Huayra Bike y Trail" width="1800" height="1200" loading="lazy">
+      </figure>
+    </div>
+
+    <figure class="cita reveal">
+      <svg aria-hidden="true"><use href="#i-cita"/></svg>
+      <blockquote>Queremos que cada corredor que cruce la meta en Cotundo se lleve algo más que una medalla, el recuerdo de un sendero que se ganó paso a paso y de una comunidad que lo recibió como en casa.</blockquote>
+      <figcaption><b>Marcelo Carrera</b><span class="label">Director de carrera</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ AUSPICIANTES ============================ -->
+<!-- Cuando tengan la imagen con todos los logos, reemplacen img/auspiciantes.jpg (16:9) -->
+<section class="seccion seccion--alt" id="auspiciantes" style="padding-block:clamp(64px,8vw,96px)">
+  <div class="wrap">
+    <div class="cabecera reveal" style="justify-content:center;text-align:center">
+      <div><span class="eyebrow">Auspiciantes</span><h2 class="tex">Nos acompañan</h2></div>
+    </div>
+    <div class="auspiciantes reveal"><img src="img/auspiciantes.jpg" alt="Logos de los auspiciantes de Jumandi Trail Running 2027" width="1600" height="900" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ============================ BANNER ECO ============================ -->
+<section class="eco">
+  <div class="wrap reveal">
+    <h2>Corre ligero.<br>Deja solo tus huellas.</h2>
+    <p>Cuidemos el valle y sus petroglifos. Todo lo que llevas a la ruta, lo traes de vuelta.</p>
+  </div>
+  <svg class="eco__montes" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 C120 80 200 60 300 90 S480 150 600 100 S820 30 960 80 S1200 140 1320 90 L1440 70 V200 H0Z" fill="#1C4430"/>
+    <path d="M0 150 C160 120 260 110 380 135 S600 170 760 130 S1000 95 1140 130 S1340 160 1440 125 V200 H0Z" fill="#143322"/>
+    <path d="M0 178 C200 160 360 168 520 176 S860 160 1040 172 S1300 182 1440 168 V200 H0Z" fill="#0D252E"/>
+  </svg>
+</section>
+
+<!-- ============================ PREGUNTAS ============================ -->
+<section class="seccion seccion--alt" id="preguntas" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="cabecera reveal">
+      <div><span class="eyebrow">Preguntas frecuentes</span><h2 class="tex">Lo que más nos preguntan</h2></div>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>¿Cuánto cuesta la inscripción?</summary>
+        <p>El kit completo cuesta $25 e incluye la camiseta oficial. Si no necesitas camiseta, la inscripción cuesta $20. La inscripción se hace en línea con cualquiera de los botones Inscríbete de esta página.</p>
+      </details>
+      <details>
+        <summary>¿Necesito experiencia en trail?</summary>
+        <p>No. La ruta tiene dificultad media y mezcla lodo, lastre y asfalto. Puedes alternar trote y caminata, y el tiempo estimado en promedio es de 1 h 15 min.</p>
+      </details>
+      <details>
+        <summary>¿Desde qué edad se puede participar?</summary>
+        <p>La ruta de 8 km está abierta desde los 10 años, y hasta los 15 se compite en la categoría Pre&nbsp;Juvenil. Para los más pequeños hay una categoría infantil gratuita cuyas edades confirmaremos pronto. Para inscribir a un niño o niña, escribe a Marcelo al <a href="https://wa.me/593991786183" target="_blank" rel="noopener">099&nbsp;178&nbsp;6183</a>. Todos los menores de 18 años participan con el deslinde firmado por su madre, padre o representante legal.</p>
+      </details>
+      <details>
+        <summary>¿Dónde y cuándo retiro mi kit?</summary>
+        <p>El sábado 6 de febrero de 17:00 a 22:00 en el Malecón de Tena. Los kits que queden pendientes se entregan el domingo 7 desde las 06:00 en Cotundo, hasta antes de la carrera.</p>
+      </details>
+      <details>
+        <summary>¿Qué debo llevar el día de la carrera?</summary>
+        <p>Tu dorsal visible y el chip bien colocado. Si quieres, lleva un flask o una botella para hidratarte entre los puntos de hidratación.</p>
+      </details>
+      <details>
+        <summary>¿Hay premios en efectivo?</summary>
+        <p>No. Los primeros lugares de cada categoría reciben trofeos y productos de los auspiciantes, y todos los que crucen la meta se llevan la medalla finisher. La premiación es a las 11:00 en Cotundo.</p>
+      </details>
+      <details>
+        <summary>¿Me devuelven el dinero si no puedo correr?</summary>
+        <p>No se hacen devoluciones. Lo que sí puedes hacer es pasar tu dorsal a otra persona, avisando a la organización con anticipación para hacer el cambio de nombre.</p>
+      </details>
+      <details>
+        <summary>¿Cómo llego a Cotundo?</summary>
+        <p>Tienes las rutas <a href="https://maps.app.goo.gl/NekM37aB1PDpGbyf7" target="_blank" rel="noopener">desde Quito</a> y <a href="https://maps.app.goo.gl/MPdFxiQgMHF4eZzK7" target="_blank" rel="noopener">desde Tena</a> en Google Maps. Si tienes otra duda, escríbenos al <a href="https://wa.me/593991786183" target="_blank" rel="noopener">099&nbsp;178&nbsp;6183</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LLAMADA FINAL / INSCRIPCIÓN ============================ -->
+<section class="cta-final" id="inscripcion">
+  <img src="img/cierre.jpg" alt="" loading="lazy">
+  <div class="wrap reveal">
+    <span class="eyebrow">Inscripciones</span>
+    <h2 class="tex">El sendero ya te está esperando</h2>
+    <p class="lead">Domingo 7 de febrero de 2027 · Salida 08:00 · Cotundo, Napo.</p>
+    <div class="botones">
+      <a class="btn btn--primario" href="#inscripcion" data-inscripcion><span class="btn__texto">Inscripciones pronto</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      <a class="btn btn--fantasma" href="https://chat.whatsapp.com/FOUZMaluEoiEItQV8Cl6g2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Únete al grupo de WhatsApp</a>
+    </div>
+    <p class="aviso-inscripcion" data-sin-inscripcion>
+      <svg aria-hidden="true"><use href="#i-alerta"/></svg>
+      <span>Las inscripciones se abren pronto en la plataforma de cronometraje. Únete al grupo de WhatsApp y te avisamos primero.</span>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ PIE DE PÁGINA ============================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__marca">
+        <a class="marca" href="#inicio"><img src="img/rostro-jumandi-claro.png" alt="" width="347" height="400"><div><b>Jumandi</b><span>Trail Running · 2.ª edición</span></div></a>
+        <p>Domingo 7 de febrero de 2027.<br>Valle Sagrado de Cotundo, Napo, Ecuador.</p>
+      </div>
+      <div>
+        <h4>La carrera</h4>
+        <ul>
+          <li><a href="#ruta">Ruta y altimetría</a></li>
+          <li><a href="#categorias">Categorías</a></li>
+          <li><a href="#kit">Kit del corredor</a></li>
+          <li><a href="#programa">Programa</a></li>
+          <li><a href="deslinde.html">Deslinde</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/593991786183" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>099&nbsp;178&nbsp;6183</a></li>
+          <li><a href="https://chat.whatsapp.com/FOUZMaluEoiEItQV8Cl6g2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Grupo de WhatsApp</a></li>
+          <li><a href="#llegar"><svg aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/grupo_huayra_napo/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
+          <li><a href="https://www.facebook.com/share/1MtN9MZPe5/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a></li>
+          <li><a href="https://www.tiktok.com/@grupo.huayra" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <div><img src="../assets/img/huayra-logo.png" alt="" width="40" height="48"><span>© 2027 Grupo Huayra Bike &amp; Trail · Tena, Napo, Ecuador</span></div>
+      <span>Mapa de la ruta © OpenStreetMap · OpenTopoMap</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp (número informativo) -->
+<a class="wa-flotante" href="https://wa.me/593991786183?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Jumandi%20Trail%20Running%202027" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+</a>
+
+<!-- Visor de fotos ampliadas -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="lightbox__cerrar" type="button" aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  <figure><img src="data:," alt=""><figcaption></figcaption></figure>
+</div>
+
+<!-- Datos (primero) e interacciones (después) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/evento.js"></script>
+<script src="js/ruta-datos.js"></script>
+<script src="../assets/js/huayra.js"></script>
+</body>
+</html>
