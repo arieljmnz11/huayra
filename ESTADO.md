@@ -19,7 +19,9 @@ Ya funciona:
 - Deslinde propio (HTML y PDF): existe pero está **oculto** desde el 4 dic, porque Cronotech lo maneja en la inscripción. Se vuelve a mostrar con `deslinde: true` en `jumandi/js/evento.js`. `deslinde.html` y el PDF siguen publicados, solo que sin enlaces.
 - Botón de inscripción con el enlace de Cronotech.
 
-Páginas en preparación de las otras dos carreras (4 dic). **Solo están en la laptop de Ariel, sin commit**: Ariel pidió publicar solo lo de Jumandi. Lo que no está en el repo: `chiuta/`, `tenaquerido/`, `assets/css/tema-*.css`, los cambios de `assets/css/huayra.css` (colores como variables y sección 14) y los del `README.md`. Se suben juntos cuando Ariel diga.
+Páginas en preparación de las otras dos carreras, publicadas el 4 dic a pedido de Ariel en
+https://arieljmnz11.github.io/huayra/chiuta/ y https://arieljmnz11.github.io/huayra/tenaquerido/ .
+Jumandi no las enlaza todavía (solo se llega con la dirección):
 - `chiuta/` (Desafío Cerro Chiuta) y `tenaquerido/` (Tena Querido, nocturna): portada con dibujo SVG propio, "Lo que viene", categorías iguales a Jumandi, contacto y pie. Llevan `noindex` para que Google no las muestre hasta tener fecha y fotos.
 - Colores sacados de los flyers anteriores (en `C:/Users/Ariel/Downloads/huayra`, no están en el repo): `assets/css/tema-chiuta.css` (selva, taupe de la montaña, naranja 1.ª edición, magenta 2.ª edición, amarillo) y `assets/css/tema-tenaquerido.css` (noche, luna, turquesa y rayos rojo/coral/naranja de la camiseta).
 - Los textos de los flyers no se usaron porque eran de ediciones anteriores.

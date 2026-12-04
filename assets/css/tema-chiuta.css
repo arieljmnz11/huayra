@@ -1,0 +1,39 @@
+/* ==========================================================================
+   DESAFÍO CERRO CHIUTA · colores de la carrera
+   --------------------------------------------------------------------------
+   Se carga DESPUÉS de huayra.css y cambia solo las variables de color.
+   Paleta sacada de los flyers de las ediciones anteriores:
+     - verdes oscuros de la selva del fondo
+     - blanco y taupe de la montaña del logo (con la cruz en la cima)
+     - naranja de "DESAFÍO" (1.ª edición) y magenta de "DESAFÍO" (2.ª edición)
+     - amarillo de los anuncios
+   Si cambias un color, cambia también su versión -rgb (los mismos números en R,G,B).
+   ========================================================================== */
+:root{
+  --bg:#0E1A10;             --bg-rgb:14,26,16;          /* selva de noche */
+  --bg-2:#112015;
+  --surface:#17291B;
+  --surface-2:#1F3524;
+  --text:#F3F6EE;           --text-rgb:243,246,238;
+  --muted:#A8B4A3;
+  --arena:#E6ECDA;          --arena-rgb:230,236,218;    /* blanco neblina: títulos */
+  --arena-2:#D5DEC6;
+  --tinta:#0E1A10;          --tinta-rgb:14,26,16;
+  --naranja:#F38221;        --naranja-rgb:243,130,33;   /* principal: botones, etiquetas, varones */
+  --naranja-hover:#FF9A3F;
+  --naranja-vivo:#E70387;                               /* magenta de la 2.ª edición */
+  --turquesa:#EE2A92;       --turquesa-rgb:238,42,146;  /* magenta: damas */
+  --amarillo:#FDCA05;       --amarillo-rgb:253,202,5;
+  --selva:#4E843C;
+  --selva-2:#2E5326;
+  --bg-hondo:#08110A;       --bg-hondo-rgb:8,17,10;
+  --arena-acento:#B3540E;
+  --arena-label:#4F5A48;
+  --arena-suave:#5F6B57;
+
+  /* Propios de Chiuta (dibujo de la portada) */
+  --montana:#7D6861;
+  --montana-claro:#A8958C;
+  --hoja:#6C9041;
+  --hoja-clara:#ABCF52;
+}

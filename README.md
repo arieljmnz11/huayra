@@ -2,7 +2,9 @@
 
 Web estática (HTML + CSS + JavaScript, sin servidor ni base de datos) para las carreras del
 Grupo Huayra Bike & Trail. La primera es **Jumandi Trail Running 2027** (2.ª edición, 8K,
-Cotundo, domingo 7 de febrero de 2027).
+Cotundo, domingo 7 de febrero de 2027). **Desafío Cerro Chiuta** (`chiuta/`) y **Tena Querido**
+(`tenaquerido/`, nocturna) tienen por ahora una página en preparación, con sus colores y
+categorías, a la espera de fecha, ruta y fotos.
 
 ## Cómo verla en tu computadora
 
@@ -17,7 +19,8 @@ Cotundo, domingo 7 de febrero de 2027).
 huayra/
 ├── index.html            Redirige a /jumandi/ (luego será la portada del grupo)
 ├── assets/               Lo que comparten TODAS las carreras de Huayra
-│   ├── css/huayra.css    Diseño: colores, fuentes, botones, secciones
+│   ├── css/huayra.css    Diseño: colores (los de Jumandi), fuentes, botones, secciones
+│   ├── css/tema-*.css    Colores de Chiuta y Tena Querido (solo cambian variables)
 │   ├── css/texturas.css  Textura de tinta gastada (generada con Python)
 │   ├── js/huayra.js      Interacciones: menú, cuenta regresiva, altimetría, mapa, carrusel
 │   └── img/              Escudo Huayra y curvas de nivel
@@ -30,6 +33,12 @@ huayra/
 │   ├── video/            Aquí va portada.mp4
 │   ├── rutas/            GPX y KML que se descargan
 │   └── docs/             PDF del deslinde
+├── chiuta/               Desafío Cerro Chiuta (en preparación)
+│   ├── index.html
+│   └── js/evento.js      ← DATOS EDITABLES (fecha, inscripción, interruptores)
+├── tenaquerido/          Tena Querido, carrera nocturna (en preparación)
+│   ├── index.html
+│   └── js/evento.js
 ├── tools/                Scripts de Python (no se publican como página)
 └── originales/           Archivos originales que nos pasaste
 ```
@@ -38,11 +47,13 @@ huayra/
 
 | Quiero cambiar…                  | Dónde                                                                      |
 |----------------------------------|----------------------------------------------------------------------------|
-| Enlace de inscripción            | `jumandi/js/evento.js` → `inscripcion: '...'`                              |
+| Enlace de inscripción            | `<carrera>/js/evento.js` → `inscripcion: '...'`                            |
+| Mostrar u ocultar bloques        | `<carrera>/js/evento.js` → `deslinde`, `infantil`, `edadMinima` (`true`/`false`) |
 | Puntos de hidratación            | `jumandi/js/evento.js` → lista `hidratacion`                               |
 | Categorías                       | `jumandi/index.html`, sección `CATEGORÍAS`                                 |
 | Textos                           | `jumandi/index.html` (cada sección tiene un comentario `<!-- === ... === -->`) |
-| Colores                          | `assets/css/huayra.css`, bloque `:root` al inicio                          |
+| Colores de Jumandi               | `assets/css/huayra.css`, bloque `:root` al inicio                          |
+| Colores de Chiuta / Tena Querido | `assets/css/tema-chiuta.css`, `assets/css/tema-tenaquerido.css`            |
 
 ## Fotos y video: qué va en cada archivo
 
@@ -90,8 +101,16 @@ Necesitan `numpy`, `pillow`, `scipy` y `contourpy` (este último viene con `matp
 | `optimizar_imagenes.py`    | Versiones livianas de las imágenes de `originales/`        | Cuando agregues o cambies una imagen real |
 | `generar_placeholders.py`  | Rellenos que falten + imagen para compartir                | Si cambia el logo (no pisa fotos reales; `--forzar` sí) |
 
+## Mostrar u ocultar información sin borrarla
+
+Los bloques con `data-interruptor="nombre"` en el HTML van ocultos y aparecen cuando
+`nombre: true` en el `js/evento.js` de esa carrera. Hoy se usan para el deslinde propio,
+la categoría infantil y la edad mínima de 10 años. Para ocultar algo nuevo, agrega al HTML
+`data-interruptor="loquesea" hidden` y en `evento.js` la línea `loquesea: false`.
+
 ## Deslinde
 
+Hoy está oculto (`deslinde: false`), porque la empresa de cronometraje lo maneja.
 Edita `jumandi/deslinde.html` y vuelve a generar el PDF (PowerShell, desde `huayra`):
 
 ```powershell

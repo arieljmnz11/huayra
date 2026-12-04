@@ -1,0 +1,43 @@
+/* ==========================================================================
+   TENA QUERIDO · carrera nocturna · colores de la carrera
+   --------------------------------------------------------------------------
+   Se carga DESPUÉS de huayra.css y cambia solo las variables de color.
+   Paleta sacada del logo y de la camiseta de la edición anterior:
+     - azul noche de fondo y blanco azulado de la luna del logo
+     - turquesa y menta de la parte alta de la camiseta
+     - rojo, coral y naranja de los rayos de la camiseta
+     - petróleo de la base de la camiseta
+   Ojo: aquí --naranja (el color principal de botones y etiquetas) es turquesa,
+   y --turquesa (el acento de damas) es coral. Los nombres vienen de Jumandi.
+   Si cambias un color, cambia también su versión -rgb (los mismos números en R,G,B).
+   ========================================================================== */
+:root{
+  --bg:#0B1220;             --bg-rgb:11,18,32;          /* cielo de noche */
+  --bg-2:#0E1727;
+  --surface:#132034;
+  --surface-2:#1A2A42;
+  --text:#EEF3F8;           --text-rgb:238,243,248;
+  --muted:#A3B0C2;
+  --arena:#DCEBF3;          --arena-rgb:220,235,243;    /* luna: títulos */
+  --arena-2:#C2DEEB;
+  --tinta:#0B1220;          --tinta-rgb:11,18,32;
+  --naranja:#4ECFCC;        --naranja-rgb:78,207,204;   /* principal: botones, etiquetas, varones */
+  --naranja-hover:#72E0DD;
+  --naranja-vivo:#EF4532;
+  --turquesa:#EF4532;       --turquesa-rgb:239,69,50;   /* coral: damas */
+  --amarillo:#E68912;       --amarillo-rgb:230,137,18;  /* naranja de la camiseta */
+  --selva:#3BA894;
+  --selva-2:#254B58;
+  --bg-hondo:#070C16;       --bg-hondo-rgb:7,12,22;
+  --arena-acento:#C2321F;
+  --arena-label:#3E4A5A;
+  --arena-suave:#55606E;
+
+  /* Propios de Tena Querido (rayos de la camiseta en la portada) */
+  --rojo:#DA1C0E;
+  --coral:#EF4532;
+  --naranja-camiseta:#E68912;
+  --menta:#3BA894;
+  --petroleo:#254B58;
+  --luna:#DCEBF3;
+}
