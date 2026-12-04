@@ -45,6 +45,7 @@ Lo último que se hizo (7 nov):
 - **La página debe funcionar con doble clic** (`file://`). Por eso no hay `fetch()`: los datos del GPX van como `window.RUTA` en un `.js`. Por eso también la textura de tinta va incrustada en `texturas.css`: si `mask-image` apunta a un archivo, falla por CORS y el texto queda invisible.
 - **Desnivel:** se calcula con media móvil de 5 puntos e histéresis de 2 m. Sin eso daba +226 m, inflado por el ruido de Strava.
 - **La tarjeta de la distancia ya no se queda fija al hacer scroll.** Es más alta que la pantalla y su parte de abajo no se veía.
+- **`_config.yml` saca del sitio publicado** `ESTADO.md`, `README.md`, `originales/` y `tools/`. Siguen en el repo, que es público. Si se agrega otra nota o carpeta interna, hay que sumarla ahí.
 - **Los textos públicos no nombran la plataforma de inscripción.** Solo el enlace en `evento.js` la define.
 - **Los textos para el público evitan los dos puntos**, por preferencia del grupo.
 

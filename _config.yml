@@ -1,0 +1,8 @@
+# Configuración de GitHub Pages (Jekyll).
+# Lo que está en "exclude" queda en el repo pero no se publica en el sitio.
+# Los archivos .gpx y .kml de jumandi/rutas/ sí se publican: son para descargar.
+exclude:
+  - ESTADO.md     # notas internas del proyecto
+  - README.md
+  - originales/   # imágenes y GPX sin procesar
+  - tools/        # scripts de Python que generan los recursos
