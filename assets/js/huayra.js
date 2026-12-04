@@ -2,8 +2,9 @@
    GRUPO HUAYRA · interacciones compartidas para las páginas de carrera
    --------------------------------------------------------------------------
    Lee dos objetos que carga la página antes de este archivo:
-     window.EVENTO  datos editables (jumandi/js/evento.js)
-     window.RUTA    datos del GPX (jumandi/js/ruta-datos.js, generado con Python)
+     window.EVENTO  datos editables (<carrera>/js/evento.js)
+     window.RUTA    datos del GPX (<carrera>/js/ruta-datos.js, generado con Python).
+                    Si la página no lo tiene, se saltan altimetría, puntos y mapa.
 
    Índice
      1. Utilidades
@@ -73,11 +74,12 @@
     $$('[data-sin-inscripcion]').forEach(el => { el.hidden = true; });
   }
 
-  // Deslinde propio: va oculto en el HTML (atributo hidden) y solo se muestra
-  // si EVENTO.deslinde es true. Cuando la cronometradora lo maneja, queda en false.
-  if (EVENTO.deslinde === true) {
-    $$('[data-deslinde]').forEach(el => { el.hidden = false; });
-  }
+  // Interruptores: los bloques marcados con data-interruptor="nombre" van ocultos
+  // en el HTML (atributo hidden) y solo se muestran si EVENTO.nombre es true.
+  // Así se esconde información sin borrarla (deslinde, categoría infantil, etc.).
+  $$('[data-interruptor]').forEach(el => {
+    if (EVENTO[el.dataset.interruptor] === true) el.hidden = false;
+  });
 
   /* ---------- 4. CUENTA REGRESIVA ---------- */
   const cuenta = $('[data-cuenta]');
@@ -91,7 +93,7 @@
     const tic = () => {
       let falta = Math.max(0, objetivo - Date.now());
       if (falta === 0) {
-        cuenta.innerHTML = '<p class="label" style="color:var(--arena)">¡Hoy se corre Jumandi!</p>';
+        cuenta.innerHTML = '<p class="label" style="color:var(--arena)">¡Hoy se corre ' + (EVENTO.nombre || 'la carrera') + '!</p>';
         return;
       }
       const d = Math.floor(falta / 864e5); falta -= d * 864e5;

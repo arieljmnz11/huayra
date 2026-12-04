@@ -5,6 +5,9 @@
    o los números, guarda y recarga la página.
    ========================================================================== */
 window.EVENTO = {
+  // Nombre corto, para el mensaje "¡Hoy se corre ...!" de la cuenta regresiva
+  nombre: 'Jumandi',
+
   // Fecha y hora de la salida (hora de Ecuador, -05:00). Lo usa la cuenta regresiva.
   inicio: '2027-02-07T08:00:00-05:00',
 
@@ -17,6 +20,14 @@ window.EVENTO = {
   // false = oculto, porque la empresa de cronometraje lo maneja en la inscripción.
   // true  = se muestra con los botones Leer y Descargar PDF.
   deslinde: false,
+
+  // Categoría infantil (recuadro de categorías y frase en preguntas frecuentes).
+  // false = oculta hasta que se confirmen las edades. true = se muestra.
+  infantil: false,
+
+  // Edad mínima de 10 años para correr los 8 km (nota bajo las categorías,
+  // ficha de la ruta y preguntas frecuentes). true cuando se confirme.
+  edadMinima: false,
 
   // Textos de la salida y la meta en la lista de puntos de la ruta
   salida: 'Cotundo · 08:00',

@@ -12,14 +12,19 @@ https://arieljmnz11.github.io/huayra/jumandi/ . La raíz `/huayra/` redirige ah�
 Ya funciona:
 - Portada con cuenta regresiva.
 - Ruta con altimetría y mapa hechos a partir del GPX real (7,58 km, +175/−161 m).
-- Categorías: 7 en varones y 6 en damas, más la categoría infantil.
+- Categorías: 7 en varones y 6 en damas (confirmadas por Ariel el 4 dic). La categoría infantil y la edad mínima de 10 años están **ocultas** hasta que se confirmen (`infantil` y `edadMinima` en `jumandi/js/evento.js`). Cuando `edadMinima` pase a `true`, aparece la frase "Desde los 10 años…" después de "Cada categoría se abre con un mínimo de 10 participantes.", el dato en la ficha de la ruta y en la pregunta frecuente de menores.
 - Kit con imágenes reales: camiseta, medalla 3D e indumentaria.
 - Tarjeta 8K en la ficha de la ruta.
 - Programa, cómo llegar, preguntas frecuentes y contactos.
 - Deslinde propio (HTML y PDF): existe pero está **oculto** desde el 4 dic, porque Cronotech lo maneja en la inscripción. Se vuelve a mostrar con `deslinde: true` en `jumandi/js/evento.js`. `deslinde.html` y el PDF siguen publicados, solo que sin enlaces.
 - Botón de inscripción con el enlace de Cronotech.
 
-Lo último que se hizo (7 nov):
+Páginas en preparación de las otras dos carreras (4 dic). **Solo están en la laptop de Ariel, sin commit**: Ariel pidió publicar solo lo de Jumandi. Lo que no está en el repo: `chiuta/`, `tenaquerido/`, `assets/css/tema-*.css`, los cambios de `assets/css/huayra.css` (colores como variables y sección 14) y los del `README.md`. Se suben juntos cuando Ariel diga.
+- `chiuta/` (Desafío Cerro Chiuta) y `tenaquerido/` (Tena Querido, nocturna): portada con dibujo SVG propio, "Lo que viene", categorías iguales a Jumandi, contacto y pie. Llevan `noindex` para que Google no las muestre hasta tener fecha y fotos.
+- Colores sacados de los flyers anteriores (en `C:/Users/Ariel/Downloads/huayra`, no están en el repo): `assets/css/tema-chiuta.css` (selva, taupe de la montaña, naranja 1.ª edición, magenta 2.ª edición, amarillo) y `assets/css/tema-tenaquerido.css` (noche, luna, turquesa y rayos rojo/coral/naranja de la camiseta).
+- Los textos de los flyers no se usaron porque eran de ediciones anteriores.
+
+Lo último que se hizo antes (7 nov):
 - Se cambiaron las categorías por las nuevas, con Pre Juvenil.
 - Se puso el kit de 10 elementos.
 - Se reescribió `quitar_fondo.py` para el logo nuevo, que trae petroglifos de fondo.
@@ -34,11 +39,11 @@ Lo último que se hizo (7 nov):
    - Antes de difundir el enlace conviene cambiar la foto de portada, que todavía es de relleno (ver punto 5).
 2. **GPX:** la salida y la meta quedan a 510 m. Marcelo va a corregir la ruta. Cuando llegue, se reemplaza `originales/Ruta_jumandi_trail_2027.gpx` y se corre `procesar_gpx.py`.
 3. **Puntos de hidratación:** los km 3 y 5 son aproximados (`jumandi/js/evento.js`).
-4. **Edades de la categoría infantil** (más o menos de 5 a 10 años, gratis por WhatsApp con Marcelo). La web dice "se confirman pronto".
+4. **Edades de la categoría infantil y edad mínima de 10 años** (más o menos de 5 a 10 años, gratis por WhatsApp con Marcelo). Ambas ocultas. Cuando Ariel confirme, poner `infantil: true` y/o `edadMinima: true` en el `evento.js` de cada carrera.
 5. **Fotos y video reales:** siguen como relleno la portada (y `video/portada.mp4`), `ruta-banner`, la galería 01–08, `grupo-huayra`, destino 01–03, `cierre` y `auspiciantes`.
 6. **Categorías con menos de 10 inscritos:** no está definido qué pasa con ellas. La web solo dice el mínimo.
 7. **Deslinde propio:** oculto mientras Cronotech maneje el deslinde. Si se vuelve a mostrar, conviene que antes lo revise alguien con conocimiento legal.
-8. **Portada del grupo y las otras dos carreras:** `chiuta/` (Desafío Cerro Chiuta) y `tenaquerido/` (Tena Querido, nocturna). Faltan fechas, información e imágenes, que Ariel va a pedir al grupo. Mientras no exista la portada, la raíz redirige a la carrera en temporada (`index.html`, una línea).
+8. **Portada del grupo y las otras dos carreras:** `chiuta/` y `tenaquerido/` ya tienen página en preparación. Faltan fechas, distancias, rutas (GPX), kit, logos en buena calidad (los de los flyers son capturas), fotos y confirmar el contacto de WhatsApp de cada carrera (hoy usan el de Marcelo, 099 178 6183). Ariel lo va a pedir al grupo. Cuando llegue, se completa cada página con la estructura de Jumandi y se quita el `noindex`. Mientras no exista la portada del grupo, la raíz redirige a la carrera en temporada (`index.html`, una línea). Idea propuesta para la portada: la próxima carrera destacada según la fecha, con opción de fijarla a mano.
 
 ## 3. Decisiones no evidentes en el código
 
@@ -48,6 +53,8 @@ Lo último que se hizo (7 nov):
 - **Desnivel:** se calcula con media móvil de 5 puntos e histéresis de 2 m. Sin eso daba +226 m, inflado por el ruido de Strava.
 - **La tarjeta de la distancia ya no se queda fija al hacer scroll.** Es más alta que la pantalla y su parte de abajo no se veía.
 - **`_config.yml` saca del sitio publicado** `ESTADO.md`, `README.md`, `originales/` y `tools/`. Siguen en el repo, que es público. Si se agrega otra nota o carpeta interna, hay que sumarla ahí.
+- **Colores por carrera:** `huayra.css` tiene los de Jumandi como variables (también en versión `-rgb` para las transparencias). Cada tema (`tema-*.css`) solo cambia esas variables. En Tena Querido `--naranja` es turquesa y `--turquesa` es coral: los nombres vienen de Jumandi y se mantuvieron para no tocar el CSS compartido.
+- **Interruptores:** cualquier bloque con `data-interruptor="nombre" hidden` se muestra solo si `nombre: true` en el `evento.js` de la carrera. Van ocultos en el HTML (no los oculta el JS), así no parpadean al cargar.
 - **Los textos públicos no nombran la plataforma de inscripción.** Solo el enlace en `evento.js` la define.
 - **Los textos para el público evitan los dos puntos**, por preferencia del grupo.
 
