@@ -1,0 +1,65 @@
+# Estado del proyecto (4 dic 2026)
+
+## 1. En qué estábamos y qué quedó terminado
+
+Página informativa de **Jumandi Trail Running 2027** (2.ª edición, 8K, domingo 7 feb 2027,
+Cotundo) dentro del sitio del Grupo Huayra. La v1 está completa y subida a GitHub
+(`arieljmnz11/huayra`, rama `main`, sin cambios pendientes de subir).
+
+Ya funciona:
+- Portada con cuenta regresiva.
+- Ruta con altimetría y mapa hechos a partir del GPX real (7,58 km, +175/−161 m).
+- Categorías: 7 en varones y 6 en damas, más la categoría infantil.
+- Kit con imágenes reales: camiseta, medalla 3D e indumentaria.
+- Tarjeta 8K en la ficha de la ruta.
+- Programa, deslinde (HTML y PDF), cómo llegar, preguntas frecuentes y contactos.
+- Botón de inscripción con el enlace de Cronotech.
+
+Lo último que se hizo (7 nov):
+- Se cambiaron las categorías por las nuevas, con Pre Juvenil.
+- Se puso el kit de 10 elementos.
+- Se reescribió `quitar_fondo.py` para el logo nuevo, que trae petroglifos de fondo.
+- Se agregó `optimizar_imagenes.py`.
+
+## 2. Pendiente, por prioridad
+
+1. **Publicar.**
+   - No está verificado si GitHub Pages está activo.
+   - Falta comprar `grupohuayra.com` (sigue libre al 4 dic), agregar el archivo `CNAME`, apuntar los DNS y activar HTTPS.
+   - Hasta entonces, la vista previa de WhatsApp no muestra la imagen, porque `og:image` y el JSON-LD ya apuntan a `https://grupohuayra.com/jumandi/`.
+2. **GPX:** la salida y la meta quedan a 510 m. Marcelo va a corregir la ruta. Cuando llegue, se reemplaza `originales/Ruta_jumandi_trail_2027.gpx` y se corre `procesar_gpx.py`.
+3. **Puntos de hidratación:** los km 3 y 5 son aproximados (`jumandi/js/evento.js`).
+4. **Edades de la categoría infantil** (más o menos de 5 a 10 años, gratis por WhatsApp con Marcelo). La web dice "se confirman pronto".
+5. **Fotos y video reales:** siguen como relleno la portada (y `video/portada.mp4`), `ruta-banner`, la galería 01–08, `grupo-huayra`, destino 01–03, `cierre` y `auspiciantes`.
+6. **Categorías con menos de 10 inscritos:** no está definido qué pasa con ellas. La web solo dice el mínimo.
+7. **Deslinde:** conviene que lo revise alguien con conocimiento legal.
+
+## 3. Decisiones no evidentes en el código
+
+- **Una carpeta por carrera** bajo `grupohuayra.com`, porque el grupo organiza al menos tres carreras al año. `assets/` es compartido.
+- **Contenido escrito directo en el HTML** (no generado con JS), para que Google y la vista previa de WhatsApp lo lean.
+- **La página debe funcionar con doble clic** (`file://`). Por eso no hay `fetch()`: los datos del GPX van como `window.RUTA` en un `.js`. Por eso también la textura de tinta va incrustada en `texturas.css`: si `mask-image` apunta a un archivo, falla por CORS y el texto queda invisible.
+- **Desnivel:** se calcula con media móvil de 5 puntos e histéresis de 2 m. Sin eso daba +226 m, inflado por el ruido de Strava.
+- **La tarjeta de la distancia ya no se queda fija al hacer scroll.** Es más alta que la pantalla y su parte de abajo no se veía.
+- **Los textos públicos no nombran la plataforma de inscripción.** Solo el enlace en `evento.js` la define.
+- **Los textos para el público evitan los dos puntos**, por preferencia del grupo.
+
+## 4. Problemas conocidos
+
+- **Panel de navegador de la app de Claude:** muestra los archivos locales sin CSS ni JS, así que no sirve para revisar la página.
+- **Consola:** la página da un error 404 de `video/portada.mp4` hasta que exista el video.
+- **`quitar_fondo.py`:** recorta el rostro con `ROSTRO_HASTA = 0.58`. Si cambia la composición del logo, hay que ajustar ese valor.
+- **`generar_placeholders.py`:** usa fuentes de `C:/Windows/Fonts` (Impact y Segoe UI), así que solo corre en Windows.
+- **Tildes en la consola:** algunas consolas de Windows las muestran mal en la salida de los scripts. Es solo visual.
+
+## 5. Levantar en otra laptop
+
+```bash
+git clone https://github.com/arieljmnz11/huayra.git
+pip install numpy pillow scipy matplotlib
+```
+
+**Pruebas:**
+- No hay pruebas automáticas en el repo. Las de esta sesión usaron un script temporal que ya no existe: manejaba Edge sin ventana mediante su protocolo de depuración.
+- Para revisar a mano, abre `jumandi/index.html` en el navegador, en ancho de computadora y en modo celular (F12 → 390 px).
+- Revisa que no haya desborde horizontal y que la altimetría, el mapa y el botón de inscripción funcionen.
