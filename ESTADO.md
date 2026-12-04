@@ -6,6 +6,9 @@ Página informativa de **Jumandi Trail Running 2027** (2.ª edición, 8K, doming
 Cotundo) dentro del sitio del Grupo Huayra. La v1 está completa y subida a GitHub
 (`arieljmnz11/huayra`, rama `main`, sin cambios pendientes de subir).
 
+Desde el 4 dic está publicada con GitHub Pages (rama `main`, carpeta raíz) en
+https://arieljmnz11.github.io/huayra/jumandi/ . La raíz `/huayra/` redirige ahí.
+
 Ya funciona:
 - Portada con cuenta regresiva.
 - Ruta con altimetría y mapa hechos a partir del GPX real (7,58 km, +175/−161 m).
@@ -23,10 +26,11 @@ Lo último que se hizo (7 nov):
 
 ## 2. Pendiente, por prioridad
 
-1. **Publicar.**
-   - No está verificado si GitHub Pages está activo.
+1. **Dominio propio.**
+   - GitHub Pages ya está activo y verificado el 4 dic. Cargan todos los recursos menos `video/portada.mp4`, y no hay desborde en computadora ni en celular (375 px).
    - Falta comprar `grupohuayra.com` (sigue libre al 4 dic), agregar el archivo `CNAME`, apuntar los DNS y activar HTTPS.
    - Hasta entonces, la vista previa de WhatsApp no muestra la imagen, porque `og:image` y el JSON-LD ya apuntan a `https://grupohuayra.com/jumandi/`.
+   - Antes de difundir el enlace conviene cambiar la foto de portada, que todavía es de relleno (ver punto 5).
 2. **GPX:** la salida y la meta quedan a 510 m. Marcelo va a corregir la ruta. Cuando llegue, se reemplaza `originales/Ruta_jumandi_trail_2027.gpx` y se corre `procesar_gpx.py`.
 3. **Puntos de hidratación:** los km 3 y 5 son aproximados (`jumandi/js/evento.js`).
 4. **Edades de la categoría infantil** (más o menos de 5 a 10 años, gratis por WhatsApp con Marcelo). La web dice "se confirman pronto".
@@ -46,7 +50,7 @@ Lo último que se hizo (7 nov):
 
 ## 4. Problemas conocidos
 
-- **Panel de navegador de la app de Claude:** muestra los archivos locales sin CSS ni JS, así que no sirve para revisar la página.
+- **Panel de navegador de la app de Claude:** muestra los archivos locales sin CSS ni JS, así que no sirve para revisar la copia local. La versión publicada en GitHub Pages sí se ve bien ahí.
 - **Consola:** la página da un error 404 de `video/portada.mp4` hasta que exista el video.
 - **`quitar_fondo.py`:** recorta el rostro con `ROSTRO_HASTA = 0.58`. Si cambia la composición del logo, hay que ajustar ese valor.
 - **`generar_placeholders.py`:** usa fuentes de `C:/Windows/Fonts` (Impact y Segoe UI), así que solo corre en Windows.
