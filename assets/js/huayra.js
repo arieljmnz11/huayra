@@ -8,7 +8,7 @@
    Índice
      1. Utilidades
      2. Encabezado y menú del celular
-     3. Botones de inscripción
+     3. Botones de inscripción y deslinde
      4. Cuenta regresiva
      5. Números de la ruta dentro del texto
      6. Altimetría (SVG con grano)
@@ -71,6 +71,12 @@
       texto.textContent = a.dataset.abierto || 'Inscríbete';
     });
     $$('[data-sin-inscripcion]').forEach(el => { el.hidden = true; });
+  }
+
+  // Deslinde propio: va oculto en el HTML (atributo hidden) y solo se muestra
+  // si EVENTO.deslinde es true. Cuando la cronometradora lo maneja, queda en false.
+  if (EVENTO.deslinde === true) {
+    $$('[data-deslinde]').forEach(el => { el.hidden = false; });
   }
 
   /* ---------- 4. CUENTA REGRESIVA ---------- */

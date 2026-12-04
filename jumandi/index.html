@@ -478,7 +478,8 @@
       </div>
     </div>
 
-    <div class="deslinde reveal" id="deslinde">
+    <!-- Oculto mientras la cronometradora maneje el deslinde. Se activa con deslinde: true en js/evento.js -->
+    <div class="deslinde reveal" id="deslinde" data-deslinde hidden>
       <div>
         <h3>Deslinde de responsabilidades</h3>
         <p>Al inscribirte declaras conocer la ruta y sus condiciones y aceptas el deslinde de responsabilidades. Los menores de edad necesitan la firma de su madre, padre o representante legal.</p>
@@ -667,7 +668,7 @@
           <li><a href="#categorias">Categorías</a></li>
           <li><a href="#kit">Kit del corredor</a></li>
           <li><a href="#programa">Programa</a></li>
-          <li><a href="deslinde.html">Deslinde</a></li>
+          <li data-deslinde hidden><a href="deslinde.html">Deslinde</a></li>
         </ul>
       </div>
       <div>

@@ -15,7 +15,8 @@ Ya funciona:
 - Categorías: 7 en varones y 6 en damas, más la categoría infantil.
 - Kit con imágenes reales: camiseta, medalla 3D e indumentaria.
 - Tarjeta 8K en la ficha de la ruta.
-- Programa, deslinde (HTML y PDF), cómo llegar, preguntas frecuentes y contactos.
+- Programa, cómo llegar, preguntas frecuentes y contactos.
+- Deslinde propio (HTML y PDF): existe pero está **oculto** desde el 4 dic, porque Cronotech lo maneja en la inscripción. Se vuelve a mostrar con `deslinde: true` en `jumandi/js/evento.js`. `deslinde.html` y el PDF siguen publicados, solo que sin enlaces.
 - Botón de inscripción con el enlace de Cronotech.
 
 Lo último que se hizo (7 nov):
@@ -36,7 +37,8 @@ Lo último que se hizo (7 nov):
 4. **Edades de la categoría infantil** (más o menos de 5 a 10 años, gratis por WhatsApp con Marcelo). La web dice "se confirman pronto".
 5. **Fotos y video reales:** siguen como relleno la portada (y `video/portada.mp4`), `ruta-banner`, la galería 01–08, `grupo-huayra`, destino 01–03, `cierre` y `auspiciantes`.
 6. **Categorías con menos de 10 inscritos:** no está definido qué pasa con ellas. La web solo dice el mínimo.
-7. **Deslinde:** conviene que lo revise alguien con conocimiento legal.
+7. **Deslinde propio:** oculto mientras Cronotech maneje el deslinde. Si se vuelve a mostrar, conviene que antes lo revise alguien con conocimiento legal.
+8. **Portada del grupo y las otras dos carreras:** `chiuta/` (Desafío Cerro Chiuta) y `tenaquerido/` (Tena Querido, nocturna). Faltan fechas, información e imágenes, que Ariel va a pedir al grupo. Mientras no exista la portada, la raíz redirige a la carrera en temporada (`index.html`, una línea).
 
 ## 3. Decisiones no evidentes en el código
 

@@ -13,6 +13,11 @@ window.EVENTO = {
   // sección final de la página. Se pega entre las comillas: 'https://...'
   inscripcion: 'https://www.cronotechcarreras.com/eventos/jumandi-trail-running',
 
+  // Deslinde propio (recuadro del programa y enlace del pie de página).
+  // false = oculto, porque la empresa de cronometraje lo maneja en la inscripción.
+  // true  = se muestra con los botones Leer y Descargar PDF.
+  deslinde: false,
+
   // Textos de la salida y la meta en la lista de puntos de la ruta
   salida: 'Cotundo · 08:00',
   meta: 'Cotundo · hidratación, fruta, fisioterapia y medalla finisher',
